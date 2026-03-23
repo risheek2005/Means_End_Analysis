@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEA Game — Means-End Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-animation">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+</div>
+
+<div class="wrapper">
+
+    <header>
+        <h1>⚡ MEA Game</h1>
+        <p class="subtitle">Means-End Analysis — Apply operators in the correct order to reach the goal</p>
+    </header>
+
+    <!-- Level Selection -->
+    <div class="level-select">
+        <button id="btnEasy"   class="lvl-btn easy"   onclick="startLevel('easy')">🟢 Easy</button>
+        <button id="btnMedium" class="lvl-btn medium" onclick="startLevel('medium')">🟡 Medium</button>
+        <button id="btnHard"   class="lvl-btn hard"   onclick="startLevel('hard')">🔴 Hard</button>
+    </div>
+
+    <!-- Step Progress -->
+    <div id="stepTracker" class="step-tracker" style="display:none;">
+        <span id="stepLabel">Step 0 / 0</span>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div id="stepDots" class="step-dots"></div>
+    </div>
+
+    <!-- Level hint -->
+    <div id="levelHint" class="level-hint" style="display:none;"></div>
+
+    <!-- Game Board -->
+    <div class="game-board">
+
+        <!-- Current State Panel -->
+        <div class="panel glass">
+            <h3 class="panel-title">Current State</h3>
+
+            <!-- Easy / Hard: circle arena (shared) -->
+            <div id="circle" class="arena" style="display:none;">
+                <div id="shape" class="game-shape"></div>
+                <!-- Hard only: 2nd shape inside circle -->
+                <div id="shapeH" class="game-shape" style="display:none;"></div>
+                <div id="dot"    class="game-dot"></div>
+            </div>
+
+            <!-- Medium: swap arena -->
+            <div id="mediumContainer" class="swap-arena" style="display:none;">
+                <div id="shapeA" class="swap-shape shapeA"></div>
+                <div id="shapeB" class="swap-shape shapeB"></div>
+                <!-- Medium dot -->
+                <div id="mediumDot" class="medium-dot"></div>
+            </div>
+        </div>
+
+        <!-- Arrow -->
+        <div class="arrow-col">➜</div>
+
+        <!-- Goal State Panel -->
+        <div class="panel glass">
+            <h3 class="panel-title">Goal State</h3>
+
+            <!-- Easy goal: 50×50 green at top-right overflow -->
+            <div id="easyGoal" class="arena" style="display:none;">
+                <div class="game-shape goal-easy-shape"></div>
+            </div>
+
+            <!-- Medium goal: A at right (bigger), B at left, no dot -->
+            <div id="mediumGoalContainer" class="swap-arena" style="display:none;">
+                <div class="swap-shape shapeA" style="left:120px; width:44px; height:44px;"></div>
+                <div class="swap-shape shapeB" style="left:20px;"></div>
+            </div>
+
+            <!-- Hard goal: cyan (top-left) + orange (top-right), both big, no dot -->
+            <div id="hardGoal" class="arena" style="display:none;">
+                <div class="game-shape goal-hard-shape-cyan"></div>
+                <div class="game-shape goal-hard-shape-orange"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-panel">
+        <!-- Universal operators -->
+        <button class="action-btn"          onclick="applyAction('delete')">🗑 Delete</button>
+        <button class="action-btn"          onclick="applyAction('move')">↗ Move</button>
+        <button class="action-btn"          onclick="applyAction('expand')">⤢ Expand</button>
+        <!-- Medium-only -->
+        <button class="action-btn medium-only" id="btnMoveA"   onclick="applyAction('moveA')"   style="display:none;">↩ Move A</button>
+        <button class="action-btn medium-only" id="btnMoveB"   onclick="applyAction('moveB')"   style="display:none;">↪ Move B</button>
+        <!-- Hard-only -->
+        <button class="action-btn hard-only" id="btnExpandH" onclick="applyAction('expandH')" style="display:none;">⤢ Expand 2nd</button>
+        <button class="action-btn hard-only" id="btnMoveH"   onclick="applyAction('moveH')"   style="display:none;">↗ Move 2nd</button>
+    </div>
+
+    <!-- Feedback Message -->
+    <div id="message" class="message-box"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
